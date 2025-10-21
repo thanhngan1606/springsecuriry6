@@ -26,9 +26,12 @@ public class SecurityConfiguration {
         http
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/auth/**").permitAll()
+                        .requestMatchers("/", "/index.html", "/dashboard.html", "/products.html", "/api-info.html", "/health", "/api/info").permitAll()
+                        .requestMatchers("/static/**", "/css/**", "/js/**", "/images/**").permitAll()
+                        .requestMatchers("/api/auth/**", "/api/test/**").permitAll()
                         .requestMatchers("/api/admin/**").hasAuthority("ADMIN")
-                        .requestMatchers("/api/user/**").hasAnyAuthority("USER", "ADMIN")
+                        .requestMatchers("/api/staff/**").hasAnyAuthority("STAFF", "ADMIN")
+                        .requestMatchers("/api/user/**").hasAnyAuthority("USER", "STAFF", "ADMIN")
                         .anyRequest().authenticated()
                 )
                 .sessionManagement(session -> session
